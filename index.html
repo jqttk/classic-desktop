@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Classic Desktop – Designsystem</title>
+<meta name="description" content="Ein Schreibtisch fürs Web: ruhige Flächen, feine Linien, ein Blau.">
+<meta name="theme-color" content="#ebebeb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2a2c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%238fa7be'/%3E%3Crect x='16' y='24' width='68' height='54' rx='6' fill='%23fff'/%3E%3Cpath d='M16 42V30a6 6 0 0 1 6-6h56a6 6 0 0 1 6 6v12z' fill='%233b4650'/%3E%3C/svg%3E">
+<script>try { const t = localStorage.getItem("cm-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t } catch {}</script>
+<link rel="stylesheet" href="classic-desktop.css">
+<link rel="stylesheet" href="system.css">
+<script defer src="classic-desktop.js"></script>
+<script defer src="system.js"></script>
+</head>
+<body>
+
+<nav class="cm-menubar" id="menubar" aria-label="Menüleiste">
+  <a href="#top"><b>Classic Desktop</b></a>
+  <div class="cm-menu"><button type="button" class="cm-menu-title" aria-haspopup="true">Darstellung</button><div class="cm-menu-list" hidden></div></div>
+</nav>
+
+<main id="top">
+
+  <header class="head">
+    <div>
+      <h1 class="cm-t1">Classic Desktop</h1>
+      <p class="sub">Ein Schreibtisch fürs Web: ruhige Flächen, feine Linien, ein Blau.</p>
+    </div>
+    <div class="cm-seg" id="theme" role="radiogroup" aria-label="Darstellung">
+      <label><input type="radio" name="theme" value="light">Hell</label>
+      <label><input type="radio" name="theme" value="dark">Dunkel</label>
+      <label><input type="radio" name="theme" value="auto" checked>Wie Gerät</label>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="cm-t3">Farbe</h2>
+    <ul class="swatches">
+      <li><i style="background:var(--cm-desktop)"></i><b>Schreibtisch</b><code>--cm-desktop</code></li>
+      <li><i style="background:var(--cm-menubar)"></i><b>Menüleiste</b><code>--cm-menubar</code></li>
+      <li><i style="background:var(--cm-chrome)"></i><b>Fensterleiste</b><code>--cm-chrome</code></li>
+      <li><i style="background:var(--cm-chrome-deep)"></i><b>Leiste mit Tabs</b><code>--cm-chrome-deep</code></li>
+      <li><i style="background:var(--cm-content)"></i><b>Inhalt</b><code>--cm-content</code></li>
+      <li><i style="background:var(--cm-sheet)"></i><b>Sheet</b><code>--cm-sheet</code></li>
+      <li><i style="background:var(--cm-terminal)"></i><b>Terminal</b><code>--cm-terminal</code></li>
+      <li><i style="background:var(--cm-text)"></i><b>Text</b><code>--cm-text</code></li>
+      <li><i style="background:var(--cm-text-2)"></i><b>Text, zweite Ebene</b><code>--cm-text-2</code></li>
+      <li><i style="background:var(--cm-hairline)"></i><b>Trennlinie</b><code>--cm-hairline</code></li>
+      <li><i style="background:var(--cm-accent)"></i><b>Akzent</b><code>--cm-accent</code></li>
+      <li><i style="background:var(--cm-accent-fill)"></i><b>Akzent unter Text</b><code>--cm-accent-fill</code></li>
+      <li><i style="background:var(--cm-selection)"></i><b>Auswahl</b><code>--cm-selection</code></li>
+      <li><i style="background:linear-gradient(90deg,var(--cm-close) 33.3%,var(--cm-min) 0 66.6%,var(--cm-zoom) 0)"></i><b>Ampel</b><code>--cm-close, -min, -zoom</code></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="cm-t3">Schrift</h2>
+    <p class="intro">Systemschrift, feste Breite für Terminal. Je größer die Schrift, desto enger Laufweite und Zeile.</p>
+    <ul class="type">
+      <li><span class="cm-t1">Schreibtisch</span><code>40 / 1.08 / -.024em</code></li>
+      <li><span class="cm-t2">Erst fragen, dann bauen</span><code>28 / 1.16 / -.02em</code></li>
+      <li><span class="cm-t3">Das System hinter dieser Seite</span><code>22 / 1.25 / -.017em</code></li>
+      <li><span class="cm-read">Lesetext in Dokumenten</span><code>15 / 1.5 / -.009em</code></li>
+      <li><span>Bedienelemente und Listen</span><code>13 / 1.45 / -.003em</code></li>
+      <li><span class="cm-small">Bildunterschrift</span><code>11 / 1.4 / +.005em</code></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="cm-t3">Bedienelemente</h2>
+    <div class="panel controls">
+      <div>
+        <h3>Button</h3>
+        <p class="row"><button type="button" class="cm-btn cm-btn--primary">Sichern</button><button type="button" class="cm-btn">Abbrechen</button><button type="button" class="cm-btn" disabled>Nicht verfügbar</button></p>
+        <p class="cm-dim">Reagiert beim Drücken, löst beim Loslassen aus.</p>
+      </div>
+      <div>
+        <h3>Input</h3>
+        <label class="field"><span>Name:</span><input class="cm-input" placeholder="Angebot_final"></label>
+        <label class="field"><span>Ort:</span><input class="cm-input" value="Dokumente" disabled></label>
+      </div>
+      <div>
+        <h3>Checkbox</h3>
+        <p class="row"><label class="cm-check"><input type="checkbox">Nur als Kopie sichern</label><label class="cm-check"><input type="checkbox" checked>Suffix ausblenden</label></p>
+      </div>
+      <div>
+        <h3>SegmentedControl</h3>
+        <div class="cm-seg" role="radiogroup" aria-label="Zeitraum"><label><input type="radio" name="span" checked>Tag</label><label><input type="radio" name="span">Woche</label><label><input type="radio" name="span">Monat</label></div>
+        <p class="cm-dim">Pfeiltasten wechseln die Auswahl.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="cm-t3">Fenster und Sheet</h2>
+    <p class="intro">Titelleiste greifen und werfen: Das Fenster folgt dem Zeiger, rollt aus und federt am Rand zurück. An Rändern und Ecken ändert sich die Größe. Mit Alt plus Pfeiltaste geht es ohne Maus, mit Umschalttaste dazu ändert sich die Größe.</p>
+    <div class="cm-desk stage" id="stage">
+      <section class="cm-window" id="entwurf">
+        <header class="cm-titlebar"><h2>Entwurf</h2></header>
+        <div class="cm-toolbar"><button type="button" class="cm-btn" data-sheet>Sichern unter …</button><button type="button" class="cm-btn" id="stage-zoom">Zoomen</button></div>
+        <div class="cm-body cm-read">Das Sheet wächst aus dem Knopf, der es öffnet, und kehrt dorthin zurück. Escape schließt es.</div>
+      </section>
+      <div class="cm-dock" id="stage-dock"><a href="#entwurf" title="Entwurf" aria-label="Entwurf"><svg class="cm-icon" viewBox="0 0 100 100"><rect x="1" y="1" width="98" height="98" rx="24" fill="#fff" stroke="#0002" stroke-width="2"/><path d="M20 26h40" stroke="#111113" stroke-width="8"/><path d="M20 42h61M20 54h61M20 66h61M20 79h34" stroke="#a5abb3" stroke-width="4"/></svg></a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="cm-t3">Komponenten</h2>
+    <p class="intro">Alle Bauteile mit ihren Zuständen, hell und dunkel. Was normal gezeigt ist, lässt sich bedienen.</p>
+    <div class="themes" id="themes">
+      <template>
+        <div class="line"><h4>Button</h4><div class="states">
+          <figure><button type="button" class="cm-btn cm-btn--primary">Sichern</button><figcaption>Primär</figcaption></figure>
+          <figure inert><span class="cm-btn cm-btn--primary is-down">Sichern</span><figcaption>Gedrückt</figcaption></figure>
+          <figure><button type="button" class="cm-btn">Abbrechen</button><figcaption>Sekundär</figcaption></figure>
+          <figure inert><span class="cm-btn is-down">Abbrechen</span><figcaption>Gedrückt</figcaption></figure>
+          <figure inert><span class="cm-btn is-focus">Abbrechen</span><figcaption>Fokus</figcaption></figure>
+          <figure><button type="button" class="cm-btn" disabled>Abbrechen</button><figcaption>Aus</figcaption></figure>
+        </div></div>
+        <div class="line"><h4>Input</h4><div class="inputs">
+          <label>Name<input class="cm-input" placeholder="Angebot_final"></label>
+          <label inert>Name, Fokus<input class="cm-input is-focus" placeholder="Angebot_final"></label>
+          <label>Name, aus<input class="cm-input" placeholder="Angebot_final" disabled></label>
+        </div></div>
+        <div class="line"><h4>Select</h4><div class="states">
+          <figure><select class="cm-select" aria-label="Schriftart"><option>Helvetica<option>Times<option>Menlo</select><figcaption>Normal</figcaption></figure>
+          <figure inert><select class="cm-select is-focus" aria-label="Schnitt"><option>Regulär</select><figcaption>Fokus</figcaption></figure>
+        </div></div>
+        <div class="line"><h4>Checkbox</h4><div class="states"><label class="cm-check"><input type="checkbox">Nur als Kopie sichern</label><label class="cm-check"><input type="checkbox" checked>Suffix ausblenden</label></div></div>
+        <div class="line"><h4>SegmentedControl</h4><div><div class="cm-seg" role="radiogroup" aria-label="Zeitraum"><label><input type="radio" name="t" checked>Tag</label><label><input type="radio" name="t">Woche</label><label><input type="radio" name="t">Monat</label></div></div></div>
+        <div class="line"><h4>Slider und Fortschritt</h4><div><input type="range" class="cm-range" value="50" aria-label="Wert"><progress class="cm-progress" max="100" value="50" aria-label="Fortschritt"></progress></div></div>
+        <div class="line"><h4>Disclosure</h4><details class="cm-disclosure"><summary>Weitere Optionen</summary><p>Suffix, Format und Zielordner.</p></details></div>
+        <div class="line"><h4>Toolbar</h4><div class="cm-toolbar framed"><select class="cm-select" aria-label="Schriftgröße"><option>12<option>14<option>18</select><button type="button" class="cm-btn">Teilen</button><button type="button" class="cm-btn">Drucken</button></div></div>
+        <div class="line"><h4>MenuBar</h4><div class="cm-menubar framed"><button type="button" class="cm-menu-title">Ablage</button><button type="button" class="cm-menu-title">Darstellung</button><span></span></div></div>
+        <div class="line"><h4>Window</h4><div class="pair">
+          <div class="cm-window is-front"><div class="cm-titlebar"><div class="cm-lights"><i></i><i></i><i></i></div><h2>Vorn</h2></div><p class="cm-body">Ampel in Farbe, tiefer Schatten.</p></div>
+          <div class="cm-window"><div class="cm-titlebar"><div class="cm-lights"><i></i><i></i><i></i></div><h2>Hinten</h2></div><p class="cm-body">Ampel grau, flacher Schatten.</p></div>
+        </div></div>
+        <div class="line"><h4>Sheet</h4><div><button type="button" class="cm-btn" data-sheet>Sichern unter …</button></div></div>
+      </template>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="cm-t3">Bewegung</h2>
+    <p class="intro">Federn statt fester Dauer. Alles lässt sich greifen, während es sich bewegt.</p>
+    <div class="three">
+      <div><h3>Standard</h3><p>Dämpfung 1, Antwort 0,22 s. Für alles ohne Schwung.</p></div>
+      <div><h3>Nach einem Wurf</h3><p>Dämpfung 0,9, Antwort 0,28 s. Übernimmt das Tempo der Hand.</p></div>
+      <div><h3>Widerstand am Rand</h3><p>rubberband(): Je weiter man zieht, desto weniger gibt das Fenster nach.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="cm-t3">Feder einstellen</h2>
+    <p class="intro">Fenster werfen oder auf die Fläche klicken. Die Regler ändern die Feder sofort, auch mitten im Flug.</p>
+    <div class="tune">
+      <div class="cm-desk" id="play"><div class="cm-window is-front" id="toy"><div class="cm-titlebar"><div class="cm-lights"><i></i><i></i><i></i></div></div></div></div>
+      <div class="panel">
+        <div class="cm-seg" id="preset" role="radiogroup" aria-label="Voreinstellung">
+          <label><input type="radio" name="preset" value=".22 1" checked>Standard</label>
+          <label><input type="radio" name="preset" value=".28 .9">Wurf</label>
+          <label><input type="radio" name="preset" value=".6 .3">Zu weich</label>
+        </div>
+        <label class="slider"><span>Antwort <output id="out-r"></output></span><input type="range" class="cm-range" id="response" min=".1" max="1" step=".01" value=".22"></label>
+        <label class="slider"><span>Dämpfung <output id="out-d"></output></span><input type="range" class="cm-range" id="damping" min=".1" max="1" step=".01" value="1"></label>
+        <svg id="curve" viewBox="0 0 540 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44H540" stroke="var(--cm-light-off)" stroke-width="2" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><path id="curve-line" fill="none" stroke="var(--cm-accent)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+        <p class="cm-small cm-dim">Weg zum Ziel über eine Sekunde.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="cm-t3">Warum Federn</h2>
+    <p class="intro">Mehrmals schnell auf „Umkehren“ drücken. Die Feder nimmt ihr Tempo mit, die feste Dauer knickt ab und fängt neu an.</p>
+    <div class="race"><span>Feder</span><div><i id="race-spring"></i></div><span>Feste Dauer</span><div><i id="race-fixed"></i></div></div>
+    <button type="button" class="cm-btn cm-btn--primary" id="reverse">Umkehren</button>
+  </section>
+
+  <section>
+    <h2 class="cm-t3">Was sich wie bewegt</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Wo<th>Bewegung<th>Antwort<th>Dämpfung</thead>
+      <tbody>
+        <tr><th>Buttons, Zeilen<td>Sofort dunkler beim Drücken<td>keine<td>keine
+        <tr><th>Fenster, Sheet, Menü öffnen<td>Wächst aus dem Auslöser<td>0,25 s<td>1
+        <tr><th>Fenster, Sheet schließen<td>Kehrt in den Auslöser zurück<td>0,20 s<td>1
+        <tr><th>Loslassen, Aufklappen, Umschalten<td>Ruhig ins Ziel<td>0,22 s<td>1
+        <tr><th>Nach einem Wurf<td>Rollt aus, schwingt leicht nach<td>0,28 s<td>0,9
+      </tbody>
+    </table></div>
+    <p class="cm-dim">Mit „Bewegung reduzieren“ springt alles direkt ans Ziel.</p>
+  </section>
+</main>
+
+<dialog class="cm-sheet" id="sheet" aria-labelledby="sheet-title">
+  <h2 id="sheet-title" class="cm-read"><b>Sichern unter …</b></h2>
+  <label class="field"><span>Name:</span><input class="cm-input" placeholder="Angebot_final"></label>
+  <div class="cm-sheet-actions"><button type="button" class="cm-btn" data-close>Abbrechen</button><button type="button" class="cm-btn cm-btn--primary" data-close>Sichern</button></div>
+</dialog>
+</body>
+</html>
