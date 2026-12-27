@@ -196,7 +196,8 @@ mark, ::selection { background: var(--cm-selection); color: inherit; }
 .cm-grip[data-side^="s"] { bottom: 0; }
 .cm-grip[data-side$="w"] { left: 0; }
 .cm-grip[data-side$="e"] { right: 0; }
-@media (pointer: coarse) { .cm-grip:not([data-side^="n"]) { --at: 11px; } }
+/* Mit dem Finger gehört der obere Rand der Titelleiste */
+@media (pointer: coarse) { .cm-grip { --at: 11px; } .cm-grip[data-side^="n"] { display: none; } }
 
 /* Dock */
 .cm-dock { display: flex; align-items: center; gap: 12px; padding: 8px 11px 11px; border-radius: 18px; background: var(--cm-dock); box-shadow: 0 0 0 .5px light-dark(#0003, #fff2); }
